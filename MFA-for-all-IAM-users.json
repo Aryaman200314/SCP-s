@@ -1,0 +1,35 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "BlockConsoleAccessUnlessMFA",
+        "Effect": "Deny",
+        "NotAction": [
+          "iam:CreateVirtualMFADevice",
+          "iam:DeleteVirtualMFADevice",
+          "iam:ListVirtualMFADevices",
+          "iam:EnableMFADevice",
+          "iam:ResyncMFADevice",
+          "iam:ListAccountAliases",
+          "iam:ListUsers",
+          "iam:ListSSHPublicKeys",
+          "iam:ListAccessKeys",
+          "iam:ListServiceSpecificCredentials",
+          "iam:ListMFADevices",
+          "iam:GetAccountSummary",
+          "sts:GetSessionToken",
+          "iam:ChangePassword"
+        ],
+        "Resource": "*",
+        "Condition": {
+          "Bool": {
+            "aws:MultiFactorAuthPresent": "false",
+            "aws:ViaAWSService": "false"
+          },
+          "StringEquals": {
+            "aws:PrincipalType": "User"
+          }
+        }
+      }
+    ]
+  }

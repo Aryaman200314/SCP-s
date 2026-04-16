@@ -1,0 +1,18 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "PreventDisablingAccountLevelBPA",
+        "Effect": "Deny",
+        "Action": "s3:PutAccountPublicAccessBlock",
+        "Resource": "*"
+      },
+      {
+        "Sid": "PreventDisablingBucketLevelBPA",
+        "Effect": "Deny",
+        "Action": "s3:PutBucketPublicAccessBlock",
+        "Resource": "arn:aws:s3:::*"
+      }
+    ]
+  }
+  
